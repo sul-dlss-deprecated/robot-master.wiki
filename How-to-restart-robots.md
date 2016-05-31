@@ -8,10 +8,10 @@ cap production deploy:restart
 
 Note that we have *several* robot suite repos, including:
 
-* assembly
-* common-accessioning
-* gis-robot-suite
-* item-release
+* [assembly](https://github.com/sul-dlss/assembly)
+* [common-accessioning](https://github.com/sul-dlss/common-accessioning)
+* [gis-robot-suite](https://github.com/sul-dlss/gis-robot-suite)
+* [item-release](https://github.com/sul-dlss/item-release)
 * was-crawl-dissemination
 * was-crawl-preassembly
 * was-dissemination
