@@ -5,3 +5,15 @@ git clone https://github.com/sul-dlss/common-accessioning.git
 cd common-accessioning
 cap production deploy:restart
 ```
+
+Note that we have *several* robot suite repos, including:
+
+* assembly
+* common-accessioning
+* gis-robot-suite
+* item-release
+* was-crawl-dissemination
+* was-crawl-preassembly
+* was-dissemination
+* was-seed-dissemination
+* was-seed-preassembly
