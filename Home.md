@@ -6,7 +6,7 @@ The "robots" are a system of workflow tools and pipelines. There are 3 basic com
 * The _Robots_ are a set of processes that execute the workflows, such as `jp2-create`
 * _Workflow Service_ is a database and API for managing all workflow data
 
-Each environment has a Dashboard UI for Robot Master:
+Each environment has a Dashboard UI:
 
 * [production](https://sul-lyberservices-prod.stanford.edu/robots/robotmaster)
 * [test](https://sul-lyberservices-test.stanford.edu/robots/robotmaster)
