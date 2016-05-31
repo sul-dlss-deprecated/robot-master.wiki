@@ -8,10 +8,10 @@ cap production deploy:restart
 
 Other environments are `staging` or `test`, and `development`. Note that we have *several* robot suite repos, including:
 
-* [assembly](https://github.com/sul-dlss/assembly)
-* [common-accessioning](https://github.com/sul-dlss/common-accessioning)
-* [gis-robot-suite](https://github.com/sul-dlss/gis-robot-suite)
-* [item-release](https://github.com/sul-dlss/item-release)
+* [assembly](https://github.com/sul-dlss/assembly) (e.g., `assemblyWF`)
+* [common-accessioning](https://github.com/sul-dlss/common-accessioning) (e.g., `accessionWF`)
+* [gis-robot-suite](https://github.com/sul-dlss/gis-robot-suite) (e.g., `gisAssemblyWF`, `gisDeliveryWF`, `gisDiscoveryWF`)
+* [item-release](https://github.com/sul-dlss/item-release) (e.g., `releaseWF`)
 * [was-crawl-dissemination](https://github.com/sul-dlss/was-crawl-dissemination)
 * [was-crawl-preassembly](https://github.com/sul-dlss/was-crawl-preassembly)
 * [was-dissemination](https://github.com/sul-dlss/was-dissemination)
