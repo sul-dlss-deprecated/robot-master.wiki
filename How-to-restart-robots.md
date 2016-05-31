@@ -3,7 +3,8 @@ To restart the robots, run Capistrano on the robot-suite and environment that yo
 ```
 git clone https://github.com/sul-dlss/common-accessioning.git
 cd common-accessioning
-cap production deploy:restart
+bundle install
+bundle exec cap production deploy:restart
 ```
 
 
