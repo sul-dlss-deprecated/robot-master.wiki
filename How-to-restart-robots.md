@@ -1,0 +1,3 @@
+```
+cap ENVIRONMENT deploy:restart
+```
