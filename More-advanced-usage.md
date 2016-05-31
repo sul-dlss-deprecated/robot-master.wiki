@@ -1,4 +1,4 @@
-If you need to restart robots on a single machine only, you can use the following (using `common-accessioning` as an example):
+If you need to restart robots on a single machine only, you can do that in the deployed folder using the following commands (which use `common-accessioning` as an example):
 
 ```
 ssh my-robot-machine
