@@ -1,4 +1,4 @@
-To restart the robots, run Capistrano on the robot-suite and environment that you want to restart. For example, for common-accessioning robots in production:
+To restart the robots, run Capistrano on the robot-suite and environment that you want to restart. For example, for common-accessioning robots in production (other environments are `staging` or `test`, and `development`):
 
 ```
 git clone https://github.com/sul-dlss/common-accessioning.git
@@ -6,7 +6,9 @@ cd common-accessioning
 cap production deploy:restart
 ```
 
-Other environments are `staging` or `test`, and `development`. Note that we have *several* robot suite repos, including:
+
+You cannot restart all robots in an environment with a single command; you must restart the robots per robot suite.
+Note that we have *several* robot suite repos, including:
 
 * [assembly](https://github.com/sul-dlss/assembly) (e.g., `assemblyWF`)
 * [common-accessioning](https://github.com/sul-dlss/common-accessioning) (e.g., `accessionWF`)
