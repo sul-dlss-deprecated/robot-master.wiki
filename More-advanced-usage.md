@@ -3,7 +3,7 @@ If you need to restart robots on a single machine only, you can do that in the d
 ```
 ssh my-robot-machine
 cd common-accessioning/current
-bundle exec controller stop
-bundle exec controller quit
-bundle exec controller boot
+ROBOT_ENVIRONMENT=production bundle exec controller stop
+ROBOT_ENVIRONMENT=production bundle exec controller quit
+ROBOT_ENVIRONMENT=production bundle exec controller boot
 ```
