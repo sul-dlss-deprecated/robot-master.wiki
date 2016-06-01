@@ -12,9 +12,9 @@ ROBOT_ENVIRONMENT=production bundle exec controller boot
 
 ### Checking whether robots are running
 
-**Option 1**: Check the [Dashboard UI](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-use-the-dashboard) on the "RobotMaster" tab. You should see "N Registered Robots" where N is usually a 100 or more.
+**Best Option**: Check the [Dashboard UI](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-use-the-dashboard) on the "RobotMaster" tab. You should see "N Registered Robots" where N is usually a 100 or more.
 
-**Option 2**: On a single machine, you can execute the following (which uses _common-accessioning_ in _production_ as an example):
+**Fallback Option**: On a single machine, you can execute the following (which uses _common-accessioning_ in _production_ as an example):
 
 ```
 ssh sul-robots1-prod
