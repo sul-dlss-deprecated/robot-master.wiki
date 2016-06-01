@@ -16,7 +16,7 @@ The most relevant Dashboard UI are in primarily 2 tabs -- "RobotMaster" and "Sta
 
 ### Section 3
 
-![](images/RobotMaster_Section1.png)
+![](images/RobotMaster_Section3.png)
 
 ### StatusBoard tab
 
