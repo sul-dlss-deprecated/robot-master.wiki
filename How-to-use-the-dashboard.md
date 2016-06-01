@@ -28,6 +28,13 @@ This section shows which robots are currently running, waiting for work to do.
 
 ![](images/RobotMaster_Section3.png)
 
+### Section 4
+
+This section shows which robot-masters are currently running for each workflow.
+
+![](images/RobotMaster_Section4.png)
+
+
 ### StatusBoard tab
 
 This tab shows the *current* state of the Workflow Service database, in the **active** table only -- these data do NOT include the *archived* workflow data. The columns are the metrics, and the rows are for each robot. 
