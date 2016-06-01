@@ -1,10 +1,11 @@
 You need to restart tomcat (the Java application environment):
 
 ```
+ssh sul-lyberservices-ENV
 sudo service tomcat6 restart
 ```
 
-To review the log output, use:
+Then, review the log output, use:
 
 ```
 cd apps/workflow/home/logs
