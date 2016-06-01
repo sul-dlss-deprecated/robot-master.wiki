@@ -18,6 +18,7 @@ Note that we have *several* robot suite repos, including:
 * [common-accessioning](https://github.com/sul-dlss/common-accessioning) (for `accessionWF`)
 * [gis-robot-suite](https://github.com/sul-dlss/gis-robot-suite) (for `gisAssemblyWF`, `gisDeliveryWF`, and `gisDiscoveryWF`)
 * [item-release](https://github.com/sul-dlss/item-release) (for `releaseWF`)
+* [sdr-preservation-core](https://github.com/sul-dlss/sdr-preservation-core) (fro `sdrIngestWF`)
 * [was-crawl-dissemination](https://github.com/sul-dlss/was-crawl-dissemination) (for `wasCrawlDisseminationWF`)
 * [was-crawl-preassembly](https://github.com/sul-dlss/was-crawl-preassembly) (for `wasCrawlPreassemblyWF`)
 * [was-dissemination](https://github.com/sul-dlss/was-dissemination) (for `wasDisseminationWF`)
