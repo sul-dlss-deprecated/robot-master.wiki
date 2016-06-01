@@ -57,8 +57,23 @@ for ROBOT_SUITE in \
 done
 ```
 
-### Deploy:restart errors
+### `deploy:restart` errors
+
+If you encounter errors like this during the `deploy:restart`:
 
 ```
 no implicit conversion of false into Integer (TypeError)
 ```
+
+you can use the following workaround:
+
+```sh
+ssh my-robot-machine-with-error
+cd common-accessioning/current
+ROBOT_ENVIRONMENT=production bundle exec controller stop
+ROBOT_ENVIRONMENT=production bundle exec controller quit
+ps auxgw | grep bluepilld # kill any of these processes if they're still around
+rm -rf run/bluepill
+```
+
+then try the `deploy:restart` again.
