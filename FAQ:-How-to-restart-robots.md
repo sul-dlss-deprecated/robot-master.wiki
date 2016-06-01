@@ -62,7 +62,8 @@ done
 If you encounter errors like this during the `deploy:restart`:
 
 ```
-no implicit conversion of false into Integer (TypeError)
+bundle stderr: /home/lyberadmin/assembly/shared/bundle/ruby/2.2.0/gems/bluepill-0.1.1/lib/bluepill/system.rb:23:in `kill':
+ no implicit conversion of false into Integer (TypeError)
 ```
 
 you can use the following workaround:
