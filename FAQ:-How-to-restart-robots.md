@@ -78,3 +78,13 @@ ROBOT_ENVIRONMENT=production bundle exec controller boot
 ```
 
 then try the `deploy:restart` again.
+
+If you see errors like this:
+
+```
+Error: There are no running bluepill daemons.
+To start a bluepill daemon, use: bluepill load <config file>
+```
+
+you can ignore them.
+
