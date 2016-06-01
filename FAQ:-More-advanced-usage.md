@@ -10,6 +10,8 @@ ROBOT_ENVIRONMENT=production bundle exec controller quit
 ROBOT_ENVIRONMENT=production bundle exec controller boot
 ```
 
+Note that the `controller` command is provided by the [robot-controller](https://github.com/sul-dlss/robot-controller) gem which is used by robot-master and all the robot suites.
+
 ### Checking whether robots are running
 
 **Best Option**: Check the [Dashboard UI](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-use-the-dashboard) on the "RobotMaster" tab. You should see "N Registered Robots" where N is usually a 100 or more.
