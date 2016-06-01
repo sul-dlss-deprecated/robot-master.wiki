@@ -27,6 +27,36 @@ Note that we have *several* robot suite repos, including:
 
 ### Script to restart *all* robots
 
+Use this script to restart *all* robots in the given `DEPLOY_ENVIRONMENT` (e.g., `development`, `staging`, or `production`)
+
+```sh
+#!/bin/bash -x
+
+BRANCH=master
+DEPLOY_ENVIRONMENT=staging
+
+for ROBOT_SUITE in \
+  assembly \
+  common-accessioning \
+  gis-robot-suite \
+  item-release \
+  sdr-preservation-core \
+  was-crawl-dissemination \
+  was-crawl-preassembly \
+  was-dissemination \
+  was-seed-dissemination \
+  was-seed-preassembly \
+  ; do
+    test -d $ROBOT_SUITE || git clone https://github.com/sul-dlss/${ROBOT_SUITE}.git
+    cd $ROBOT_SUITE
+    git checkout $BRANCH
+    git pull origin $BRANCH
+    bundle install
+    bundle exec cap $DEPLOY_ENVIRONMENT deploy:restart
+    cd ..
+done
+```
+
 ### Deploy:restart errors
 
 ```
