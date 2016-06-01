@@ -21,3 +21,19 @@ ssh my-robot-machine
 cd common-accessioning/current
 ROBOT_ENVIRONMENT=production bundle exec controller status
 ```
+
+### Resetting the Registered RobotMasters data
+
+Sometimes [an issue](https://github.com/sul-dlss/robot-master/issues/70) happens where the Registered Robots data in the dashboard is incorrect. When this happens, it will show robot master processes that are dead.
+
+To correct this problem, you need to (a) stop robot master, (b) delete the data in the Redis database, and (c) start robot master. You can do this via the following commands (using _production_ as an example)
+
+```
+ssh sul-lyberservices-prod
+cd robot-master/current
+ROBOT_ENVIRONMENT=production bundle exec controller stop
+redis-cli
+redis> del resque:production:robot-masters:running
+redis> quit
+ROBOT_ENVIRONMENT=production bundle exec controller start
+```
