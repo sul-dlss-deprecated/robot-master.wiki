@@ -11,3 +11,4 @@ Each environment has a Dashboard UI:
 * [production](https://sul-lyberservices-prod.stanford.edu/robots/robotmaster)
 * [test](https://sul-lyberservices-test.stanford.edu/robots/robotmaster)
 
+Each robot belongs to a [robot suite that has its own github repo](https://github.com/sul-dlss/robot-master/wiki/How-to-restart-robots).
