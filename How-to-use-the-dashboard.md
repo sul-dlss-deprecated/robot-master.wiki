@@ -30,7 +30,13 @@ This section shows which robots are currently running, waiting for work to do.
 
 ### StatusBoard tab
 
-This tab shows the *current* state of the Workflow Service database, in the **active** table only.
+This tab shows the *current* state of the Workflow Service database, in the **active** table only -- these data do NOT include the *archived* workflow data. The columns are the metrics, and the rows are for each robot. 
+
+* The *waiting* column shows how many druids are waiting for the prerequiste steps to run. 
+* The *ready* column shows how many druids have met all prerequisite steps. 
+* The *error* column shows how many druids failed during robot execution. 
+* The *queued* column shows how many druids are currently in the Resque queue for that robot. 
+* The *completed* column shows how many druids have successfully run. 
 
 ![](images/StatusBoard.png)
 
