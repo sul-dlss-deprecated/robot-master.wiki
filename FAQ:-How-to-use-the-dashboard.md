@@ -18,7 +18,7 @@ This section shows which robots have work to do in their queues.
 
 ### Section 2
 
-This section shows which robots are *currently* doing work on a druid. If this pipeline is not actively running data through it, then this section will be empty, like so:
+This section shows which robots are *currently* doing work on a druid. If this pipeline is not actively running data through it, then this section will be empty.
 
 ![](images/RobotMaster_Section2.png)
 
