@@ -23,3 +23,11 @@ Note that we have *several* robot suite repos, including:
 * [was-dissemination](https://github.com/sul-dlss/was-dissemination) (for `wasDisseminationWF`)
 * [was-seed-dissemination](https://github.com/sul-dlss/was-seed-dissemination) (for `wasSeedDisseminationWF`)
 * [was-seed-preassembly](https://github.com/sul-dlss/was-seed-preassembly) (for `wasSeedPreassemblyWF`)
+
+### Script to restart *all* robots
+
+### Deploy:restart errors
+
+```
+no implicit conversion of false into Integer (TypeError)
+```
