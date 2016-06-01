@@ -3,3 +3,5 @@ This detailed diagram shows our implementation architecture for the robots workf
 The diagram shows how we implement the robot workflow on this platform. The key components are the Robot Master, the Robots (distributed across multiple machines), and the queues managed by Resque.
 
 ![](images/ResqueDLSS.jpg)
+
+Note that the development of this platform happened in 2014 and the historical documentation is all on Consul. Here are a few links: [here](https://consul.stanford.edu/display/Jumbo/Workflows+and+Robots), [here](https://consul.stanford.edu/display/dlssdev/Resque+evaluation), and [here](https://consul.stanford.edu/display/Jumbo/Deploying+More+Robots).
