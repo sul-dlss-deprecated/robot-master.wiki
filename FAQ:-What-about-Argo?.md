@@ -4,3 +4,4 @@ Argo also has limited capabilities to manage the workflows, namely:
 
 * _Add a Workflow_, in the sidebar on the item detail page
 * _Set to Waiting_, on the Workflow Status popups on the item detail page
+* _Reset_, on the Workflow Grid, next to item counts in the Error column
