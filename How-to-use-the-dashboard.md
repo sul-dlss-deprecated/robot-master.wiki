@@ -6,6 +6,8 @@ There is a Dashboard UI for each environment:
 
 The most relevant Dashboard UI are in primarily 2 tabs -- "RobotMaster" and "StatusBoard".
 
+![](images/tabs.png)
+
 ### RobotMaster tab
 
 ### StatusBoard tab
