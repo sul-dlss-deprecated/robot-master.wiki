@@ -32,8 +32,6 @@ To correct this problem, you need to (a) stop robot master, (b) delete the data 
 ssh sul-lyberservices-prod
 cd robot-master/current
 ROBOT_ENVIRONMENT=production bundle exec controller stop
-redis-cli
-redis> del resque:production:robot-masters:running
-redis> quit
+redis-cli del resque:production:robot-masters:running
 ROBOT_ENVIRONMENT=production bundle exec controller start
 ```
