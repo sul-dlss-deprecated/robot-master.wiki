@@ -1,4 +1,4 @@
-Argo provides a view into the workflow system. On the top toolbar, there's a link to "All Workflows" which shows the data of the workflow service database (which it reads from a cache in the Solr index).
+Argo provides a view into the workflow system. On the top toolbar, there's a link to "All Workflows" which shows the "workflow grid" data of the workflow service database (which it reads from a cache in the Solr index).
 
 Argo also has limited capabilities to manage the workflows, namely:
 
