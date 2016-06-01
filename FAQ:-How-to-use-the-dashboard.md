@@ -24,7 +24,7 @@ This section shows which robots are *currently* doing work on a druid. If this p
 
 ### Section 3
 
-This section shows which robots are currently running, waiting for work to do.
+This section shows which robots are currently running, waiting for work to do. The first column shows the machine and process ID for that robot instance.
 
 ![](images/RobotMaster_Section3.png)
 
