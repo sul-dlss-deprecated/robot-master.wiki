@@ -70,10 +70,11 @@ you can use the following workaround:
 ```sh
 ssh my-robot-machine-with-error
 cd common-accessioning/current
-ROBOT_ENVIRONMENT=production bundle exec controller stop
-ROBOT_ENVIRONMENT=production bundle exec controller quit
+ROBOT_ENVIRONMENT=production bundle exec controller stop # ignore errors
+ROBOT_ENVIRONMENT=production bundle exec controller quit # ignore errors
 ps auxgw | grep bluepilld # kill any of these processes if they're still around
 rm -rf run/bluepill
+ROBOT_ENVIRONMENT=production bundle exec controller boot
 ```
 
 then try the `deploy:restart` again.
