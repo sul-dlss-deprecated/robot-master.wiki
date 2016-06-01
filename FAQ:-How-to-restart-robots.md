@@ -87,5 +87,5 @@ Error: There are no running bluepill daemons.
 To start a bluepill daemon, use: bluepill load <config file>
 ```
 
-you can ignore them.
+you can ignore them as long as they don't happen during the `controller boot` command.
 
