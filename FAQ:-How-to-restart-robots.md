@@ -7,6 +7,7 @@ bundle install
 bundle exec cap production deploy:restart
 ```
 
+Then, check the Dashboard UI, on the RobotMaster tab, section 3 should list all of the robots that are currently running -- using the search box to filter by the workflow.
 
 ### Robot suite repos on github
 
