@@ -70,7 +70,7 @@ you can use the following workaround:
 
 ```sh
 ssh my-robot-machine-with-error
-cd common-accessioning/current
+cd common-accessioning/current   # (or robot suite of your choice)
 ROBOT_ENVIRONMENT=production bundle exec controller stop # ignore errors
 ROBOT_ENVIRONMENT=production bundle exec controller quit # ignore errors
 ps auxgw | grep bluepilld # kill any of these processes if they're still around
