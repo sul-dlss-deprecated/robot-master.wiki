@@ -56,6 +56,7 @@ for ROBOT_SUITE in \
     cd ..
 done
 ```
+If `sdr-preservation-core` doesn't restart this way, Try [this way to restart](https://github.com/sul-dlss/sdr-preservation-core#safest-way-to-restart) on `sdr-services` (and you can ignore bluepill errors unless they occur when you boot the controller).
 
 ### `deploy:restart` errors
 
