@@ -18,12 +18,8 @@ Note that we have *several* robot suite repos, including:
 * [common-accessioning](https://github.com/sul-dlss/common-accessioning) (for `accessionWF`)
 * [gis-robot-suite](https://github.com/sul-dlss/gis-robot-suite) (for `gisAssemblyWF`, `gisDeliveryWF`, and `gisDiscoveryWF`)
 * [item-release](https://github.com/sul-dlss/item-release) (for `releaseWF`)
-* [sdr-preservation-core](https://github.com/sul-dlss/sdr-preservation-core) (fro `sdrIngestWF`)
-* [was-crawl-dissemination](https://github.com/sul-dlss/was-crawl-dissemination) (for `wasCrawlDisseminationWF`)
-* [was-crawl-preassembly](https://github.com/sul-dlss/was-crawl-preassembly) (for `wasCrawlPreassemblyWF`)
-* [was-dissemination](https://github.com/sul-dlss/was-dissemination) (for `wasDisseminationWF`)
-* [was-seed-dissemination](https://github.com/sul-dlss/was-seed-dissemination) (for `wasSeedDisseminationWF`)
-* [was-seed-preassembly](https://github.com/sul-dlss/was-seed-preassembly) (for `wasSeedPreassemblyWF`)
+* [sdr-preservation-core](https://github.com/sul-dlss/sdr-preservation-core) (for `sdrIngestWF`)
+* [was_robot_suite](https://github.com/sul-dlss/was_robot_suite) (for `wasxxxWF`)
 
 ### Script to restart *all* robots
 
