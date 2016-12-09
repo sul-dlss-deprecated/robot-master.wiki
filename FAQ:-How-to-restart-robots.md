@@ -37,11 +37,7 @@ for ROBOT_SUITE in \
   gis-robot-suite \
   item-release \
   sdr-preservation-core \
-  was-crawl-dissemination \
-  was-crawl-preassembly \
-  was-dissemination \
-  was-seed-dissemination \
-  was-seed-preassembly \
+  was_robot_suite \
   ; do
     test -d $ROBOT_SUITE || git clone https://github.com/sul-dlss/${ROBOT_SUITE}.git
     cd $ROBOT_SUITE
