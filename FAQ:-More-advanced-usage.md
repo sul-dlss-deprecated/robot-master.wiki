@@ -37,3 +37,15 @@ ROBOT_ENVIRONMENT=production bundle exec controller stop
 redis-cli del resque:production:robot-master:running
 ROBOT_ENVIRONMENT=production bundle exec controller start
 ```
+
+### Sweeping failed jobs
+
+Jobs that have been enqueued for a long time are presumed to have died. The `bin/robot-sweeper` task runs from cron to periodically re-enqueue jobs that have been sitting in the "enqueued" state for too long (i.e., many hours).
+
+To run the robot-sweeper manually:
+
+```
+ssh sul-lyberservices-prod
+cd robot-master/current
+bundle exec bin/robot-sweeper --environment=production
+```
