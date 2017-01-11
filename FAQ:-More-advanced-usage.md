@@ -49,3 +49,24 @@ ssh sul-lyberservices-prod
 cd robot-master/current
 bundle exec bin/robot-sweeper --environment=production
 ```
+
+### What are "Lanes"? How are we using them in production?
+
+Lanes are meant to be priority queues. Currently (as of 1/11/17) in production, we have 4 lanes:
+
+- default
+- P (priority)
+- S (SDR)
+- W (Web Archiving)
+
+Then, robot VMs have dedicated robots for one or more of these lanes:
+
+- robots1: default only
+- robots2: S, then default
+- robots3: W only
+- robots4: P only
+- robots5: default only
+- kurma (GIS): default only
+- sdr-services: S, then P, then default
+- was (Web Archiving): W, then default
+
