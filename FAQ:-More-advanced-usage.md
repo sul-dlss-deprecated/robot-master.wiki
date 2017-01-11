@@ -52,10 +52,10 @@ bundle exec bin/robot-sweeper --environment=production
 
 ### What are "Lanes"? How are we using them in production?
 
-Lanes are meant to be priority queues. Currently (as of 1/11/17) in production, we have 4 lanes:
+Lanes are meant to be priority queues, so that we can prioritize accessioning items by category. Currently (as of 1/11/17) in production, we have 4 lanes:
 
 - default
-- P (priority)
+- P (priority???)
 - S (SDR)
 - W (Web Archiving)
 
