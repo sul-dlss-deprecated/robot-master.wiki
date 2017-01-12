@@ -56,17 +56,16 @@ Lanes are meant to be priority queues, so that we can prioritize accessioning it
 
 - default
 - P (priority???)
-- S (SDR)
-- W (Web Archiving)
+- S (SDR???)
 
 Then, robot VMs have dedicated robots for one or more of these lanes:
 
 - robots1: default only
 - robots2: S, then default
-- robots3: W only
+- robots3: default only
 - robots4: P only
 - robots5: default only
 - kurma (GIS): default only
 - sdr-services: S, then P, then default
-- was (Web Archiving): W, then default
+- was (Web Archiving): default
 
