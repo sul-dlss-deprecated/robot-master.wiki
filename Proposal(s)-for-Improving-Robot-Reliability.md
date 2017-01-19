@@ -37,11 +37,11 @@ Many robot failures are missed.
 In order to improve robot reliability, we need to expose, monitor and document service APIs, dependencies, expectations.  And we need to do this in a sustainable way.
 
 Our Ideas:
-- [status monitoring](monitoring-of-all-pieces-affecting-robot-processing)
-- [documentation and testing](documentation-and-testing-of-all-pieces-affecting-robot processing)
-- [documentation of dependencies](documentation-of-dependencies)
-- [Data Validation](data-validation)
-- [Hard to learn details about a robot processing failure](hard-to-learn-details-about-a-robot-processing-failure)
+- [status monitoring](#monitoring-of-all-pieces-affecting-robot-processing)
+- [documentation and testing](#documentation-and-testing-of-all-pieces-affecting-robot processing)
+- [documentation of dependencies](#documentation-of-dependencies)
+- [Data Validation](#data-validation)
+- [Hard to learn details about a robot processing failure](#hard-to-learn-details-about-a-robot-processing-failure)
 - [Bluepill is no longer maintained](#bluepill-is-no-longer-maintained)
 - [Better info avail to end-users](#better-info-avail-to-end-users)
 
