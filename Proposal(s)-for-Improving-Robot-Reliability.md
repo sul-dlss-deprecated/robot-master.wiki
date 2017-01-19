@@ -23,17 +23,24 @@ For example, here is a sketch, in list form, of how a web archiving Seed object 
 
 ### What are we currently doing?
 
-We currently monitor the web archiving (and other) robots with a controller command that logs an ‘OK’ if the bluepill process is up, and an ‘ERROR’. Nagios checks for that OK and alerts if it finds an ERROR. But the nagios checks were letting the problem by. 
+We currently monitor robots with a controller command that logs an ‘OK’ if the bluepill process is up, and an ‘ERROR’ if the bluepill process for any robot listed in the controller is down.
 
-# Proposed Solutions
+Nagios then checks for that OK in the log file and alerts if it finds an ERROR. 
+
+Note that "does bluepill think the robot process is accepting jobs?" is a difference question from "is the robot process working?"  
+
+Many robot failures are missed.
+
+
+# Proposed Improvements
 
 In order to improve robot reliability, we need to expose, monitor and document service APIs, dependencies, expectations.  And we need to do this in a sustainable way.
 
 Our Ideas:
-- [Dirty Data](dirty-data)
-- [documentation of dependencies](documentation-of-dependencies)
 - [status monitoring](monitoring-of-all-pieces-affecting-robot-processing)
-- [documentation and testing](documentation-and-testing-of-all-pieces-affecting-robot processing)- 
+- [documentation and testing](documentation-and-testing-of-all-pieces-affecting-robot processing)
+- [documentation of dependencies](documentation-of-dependencies)
+- [Dirty Data](dirty-data)
 - [Hard to learn details about a robot processing failure](Hard-to-learn-details-about-a-robot-processing-failure)
 - [Bluepill is no longer maintained](#Bluepill-is-no-longer-maintained)
 - [Better info avail to end-users](#Better-info-avail-to-end-users)
