@@ -40,10 +40,10 @@ Our Ideas:
 - [status monitoring](monitoring-of-all-pieces-affecting-robot-processing)
 - [documentation and testing](documentation-and-testing-of-all-pieces-affecting-robot processing)
 - [documentation of dependencies](documentation-of-dependencies)
-- [Dirty Data](dirty-data)
-- [Hard to learn details about a robot processing failure](Hard-to-learn-details-about-a-robot-processing-failure)
-- [Bluepill is no longer maintained](#Bluepill-is-no-longer-maintained)
-- [Better info avail to end-users](#Better-info-avail-to-end-users)
+- [Data Validation](data-validation)
+- [Hard to learn details about a robot processing failure](hard-to-learn-details-about-a-robot-processing-failure)
+- [Bluepill is no longer maintained](#bluepill-is-no-longer-maintained)
+- [Better info avail to end-users](#better-info-avail-to-end-users)
 
 ### Bluepill is no longer maintained
 
@@ -68,7 +68,7 @@ Not sure how to surface more info about robot HTTP response exceptions that are 
 * dor-services gem: ditto
 
 
-### Dirty Data
+### Data Validation
 
 We have different data that comes into play:  existing APO objects, existing collection objects, new item objects, new collection objects, new APO objects ...
 
