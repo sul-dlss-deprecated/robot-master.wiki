@@ -5,6 +5,8 @@
 - robot processing problems often manifest as errors requiring SME developers to determine the cause
 - robots are not restarted when VMs are rebooted
 
+[Proposed Improvements](#proposed-improvements)
+
 ### What are we currently doing?
 
 We currently monitor robots with a controller command that logs an ‘OK’ if the bluepill process is up, and an ‘ERROR’ if the bluepill process for any robot listed in the controller is down.
