@@ -1,3 +1,7 @@
+[Good documentation and testing](Good-documentation-and-testing-of-all-pieces-affecting-robot processing)
+[Hard to learn details about a robot processing failure](Hard-to-learn-details-about-a-robot-processing-failure)
+[Bluepill is no longer maintained](#Bluepill-is-no-longer-maintained)
+
 ### Bluepill is no longer maintained
 
 Bluepill is a gem providing simple process monitoring; the robots use it to help with monitoring "upness" status.
