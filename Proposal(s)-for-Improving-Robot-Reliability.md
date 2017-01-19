@@ -5,6 +5,16 @@
 - robot processing problems often manifest as errors requiring SME developers to determine the cause
 - robots are not restarted when VMs are rebooted
 
+### What are we currently doing?
+
+We currently monitor robots with a controller command that logs an ‘OK’ if the bluepill process is up, and an ‘ERROR’ if the bluepill process for any robot listed in the controller is down.
+
+Nagios then checks for that OK in the log file and alerts if it finds an ERROR. 
+
+Note that "does bluepill think the robot process is accepting jobs?" is a difference question from "is the robot process working?"  
+
+Many robot failures are missed.
+
 ### What is going on?
 
 There are a lot of different code-bases and VMs involved.  Each of these may have a problem, or the problem may be one of communication between code-bases or VMs (e.g. the API changed).
@@ -20,16 +30,6 @@ For example, here is a sketch, in list form, of how a web archiving Seed object 
 7. `common-accessioningWF` is kicked off by last step of `was-seed-preassembly` (?).  It has a number of discrete robot steps that depend on various VMs / code-bases.
 8. `was-disseminationWF` from `was_robot_suite` is kicked off by end of `common-accessioning`.  It has a single robot which determines the was-specific flavor of dissemination that occurs next.
 9. `was-seed-disseminationWF` from `was_robot_suite` is kicked off by `was-dissemination` robot.  It has discrete robot steps that depend on various VMs / code-bases.
-
-### What are we currently doing?
-
-We currently monitor robots with a controller command that logs an ‘OK’ if the bluepill process is up, and an ‘ERROR’ if the bluepill process for any robot listed in the controller is down.
-
-Nagios then checks for that OK in the log file and alerts if it finds an ERROR. 
-
-Note that "does bluepill think the robot process is accepting jobs?" is a difference question from "is the robot process working?"  
-
-Many robot failures are missed.
 
 
 # Proposed Improvements
