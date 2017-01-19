@@ -10,6 +10,7 @@
 There are a lot of different code-bases and VMs involved.  Each of these may have a problem, or the problem may be one of communication between code-bases or VMs (e.g. the API changed).
 
 For example, here is a sketch, in list form, of how a web archiving Seed object is processed:
+
 1. person creates `.tsv` file in correct format with correct metadata 
 2. `was-registrar` rails app is used to upload `.tsv` file and then "register" the Seed.
 3. `was-registrar` calls `dor-services-app` to register the Seed object and get a druid back (web service _API_!)
