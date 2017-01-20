@@ -29,7 +29,7 @@ Use this script to restart *all* robots in the given `DEPLOY_ENVIRONMENT` (e.g.,
 #!/bin/bash -x
 
 BRANCH=master
-DEPLOY_ENVIRONMENT=staging
+DEPLOY_ENVIRONMENT=production
 
 for ROBOT_SUITE in \
   assembly \
