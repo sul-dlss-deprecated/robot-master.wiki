@@ -78,16 +78,21 @@ Bluepill is a gem providing simple process monitoring; the robots use it to help
 
 ## Hard to learn details about a robot processing failure
 
-Not sure how to surface more info about robot HTTP response exceptions that are actually dor-services-app or workflow-service-app issues.  Still less sure if the actual error is when the dor-services gem is executing.
+When processing fails, errors are logged in log files and stored in the workflow database. There's no tooling or consistency to mitigate the costs of tracking down errors.
 
 #### Action needed
 
-1. Send all robot exceptions to honeybadger.
-1. Send all robot-master exceptions to honeybadger.
-1. exception reporting should provide as much useful context as possible:
+1. Send all robot exceptions to honeybadger
+  1. all robot suites (common-accessioning, was_robot_suite, etc.)
+  1. robot-master
+1. Provide as much useful context as possible in exception reporting:
   1. dor-services-app
   1. workflow services app
   1. dor-services gem
+
+#### Open issues
+
+Not sure how to surface more info about robot HTTP response exceptions that are actually dor-services-app or workflow-service-app issues.  Still less sure if the actual error is when the dor-services gem is executing.
 
 # Long-term
 
