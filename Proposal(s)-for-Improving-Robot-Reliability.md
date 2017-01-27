@@ -33,23 +33,38 @@ For example, here is a sketch, in list form, of how a web archiving Seed object 
 
 # Improvements
 
-Our Ideas:
+Short-term:
+- [Bluepill is no longer maintained](#bluepill-is-no-longer-maintained)
+- [documentation of dependencies](#documentation-of-dependencies)
+
+Long-term:
 - [status monitoring](#monitoring-of-all-pieces-affecting-robot-processing)
 - [documentation and testing](#documentation-and-testing-of-all-pieces-affecting-robot processing)
-- [documentation of dependencies](#documentation-of-dependencies)
 - [Data Validation](#data-validation)
 - [Hard to learn details about a robot processing failure](#hard-to-learn-details-about-a-robot-processing-failure)
-- [Bluepill is no longer maintained](#bluepill-is-no-longer-maintained)
 - [Better info avail to end-users](#better-info-avail-to-end-users)
 
-### Bluepill is no longer maintained
+# Short-term
 
-Bluepill is a gem providing simple process monitoring; the robots use it to help with monitoring "upness" status.
+## Bluepill is no longer maintained
+
+Bluepill is a gem providing simple process monitoring; the robots use it to help with monitoring "upness" status. It is invoked through the `robot-controller` gem.
 
 #### Action needed
 
-convert all robots using bluepill to some other monitoring tool, e.g. `eye`
+1. Convert `robot-controller` from bluepill to some other process monitoring tool, e.g. `eye`
 
+## Documentation of Dependencies
+
+- How do we write accurate, useful documentation and keep it up to date?
+- Diagrams are often a great way to indicate dependencies across VMs / code bases, but the existing diagrams we have are confusing and out-dated.
+
+#### Action needed
+
+1. Implement OkComputer (or similar) checks to surface dependencies
+2. Update documentation on robot infrastructure
+
+# Long-term
 
 ### Hard to learn details about a robot processing failure
 
@@ -84,14 +99,6 @@ We have different data that comes into play:  existing APO objects, existing col
     * ...
 * data remediation
   * way to fix APO and collection objects that no longer pass muster for processing needs.  (Note: currently done as one-offs by hand, and perhaps that is adequate, depending on requirements churn)
-
-
-### Documentation of Dependencies
-- How do we write accurate, useful documentation and keep it up to date?
-- Diagrams are often a great way to indicate dependencies across VMs / code bases
-
-Ideas:
-- okcomputer checks (how specific do we get?)
 
 
 ### Monitoring of all pieces affecting robot processing
