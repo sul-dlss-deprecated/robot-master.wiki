@@ -23,13 +23,24 @@ For example, here is a sketch, in list form, of how a web archiving Seed object 
 
 1. person creates `.tsv` file in correct format with correct metadata
 2. `was-registrar` rails app is used to upload `.tsv` file and then "register" the Seed.
-3. `was-registrar` calls `dor-services-app` to register the Seed object and get a druid back (via a web service _API_!)
+3. `was-registrar` calls `dor-services-app` to register the Seed object and get a (newly minted from suri) druid back (via a web service _API_!)
 4. `dor-services-app`, using the `dor-services` gem, calls the `workflow` (java) web service API to start a workflow (e.g., `wasSeedPreassemblyWF`)
 5. `robot-master` gets info from `workflow` database to add jobs to `resque` queues in the `redis` database
 6. `wasSeedPreassemblyWF` (from `was_robot_suite`) is kicked off by its resque listener process.  It has a number of discrete robot steps that depend on various VMs / code-bases.
 7. `accessioningWF` (from `common-accessioning`) is kicked off by last step of `wasSeedPreassemblyWF`.  It has a number of discrete robot steps that depend on various VMs / code-bases.
 8. `wasDisseminationWF` (from `was_robot_suite`) is kicked off by last step of `accessionWF`.  It has a single robot which determines the was-specific flavor of dissemination that occurs next.
 9. `wasSeedDisseminationWF` (from `was_robot_suite`) is kicked off by `wasDisseminationWF` robot.  It has discrete robot steps that depend on various VMs / code-bases.
+
+In total for this example, we have at least 9 separate systems/codebases involved:
+
+1. `was-registrar` application
+1. `was_robot_suite` robots
+1. `dor-services-app` application
+1. `dor-services` gem (and `suri` druid minting application)
+1. `workflow` application and Oracle database
+1. `robot-master` application
+1. `Resque` queues in `Redis` database
+1. `common-accessioning` robots
 
 # Improvements
 
