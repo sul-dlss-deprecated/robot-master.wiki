@@ -48,12 +48,12 @@ In total for this example, we have at least 9 separate systems/codebases involve
 Short-term:
 - [Bluepill is no longer maintained](#bluepill-is-no-longer-maintained)
 - [documentation of dependencies](#documentation-of-dependencies)
+- [Hard to learn details about a robot processing failure](#hard-to-learn-details-about-a-robot-processing-failure)
 
 Long-term:
 - [status monitoring](#monitoring-of-all-pieces-affecting-robot-processing)
 - [documentation and testing](#documentation-and-testing-of-all-pieces-affecting-robot processing)
 - [Data Validation](#data-validation)
-- [Hard to learn details about a robot processing failure](#hard-to-learn-details-about-a-robot-processing-failure)
 - [Better info avail to end-users](#better-info-avail-to-end-users)
 
 # Short-term
@@ -76,27 +76,26 @@ Bluepill is a gem providing simple process monitoring; the robots use it to help
 1. Implement OkComputer (or similar) checks to surface dependencies
 2. Update documentation on robot infrastructure. See https://github.com/sul-dlss/robot-master/wiki
 
-# Long-term
-
-### Hard to learn details about a robot processing failure
+## Hard to learn details about a robot processing failure
 
 Not sure how to surface more info about robot HTTP response exceptions that are actually dor-services-app or workflow-service-app issues.  Still less sure if the actual error is when the dor-services gem is executing.
 
-#### Actions needed
+#### Action needed
 
-* all robot exceptions should be reported to honeybadger.
-* robot-master exceptions should be reported to honeybadger.
+1. Send all robot exceptions to honeybadger.
+1. Send all robot-master exceptions to honeybadger.
+1. exception reporting should provide as much useful context as possible:
+  1. dor-services-app
+  1. workflow services app
+  1. dor-services gem
 
-* dor-services-app exception reporting should provide as much useful context as possible
-* workflow services app: ditto
-* dor-services gem: ditto
+# Long-term
 
-
-### Data Validation
+## Data Validation
 
 We have different data that comes into play:  existing APO objects, existing collection objects, new item objects, new collection objects, new APO objects ...
 
-#### Actions needed
+#### Action needed
 
 * data validation
   * thorough data validation (that can be run in batch mode, or at creation or update of such objects) of
