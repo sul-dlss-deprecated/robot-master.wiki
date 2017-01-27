@@ -66,6 +66,7 @@ Bluepill is a gem providing simple process monitoring; the robots use it to help
 #### Action needed
 
 1. Convert `robot-controller` from bluepill to some other process monitoring tool, e.g. `eye`. See https://github.com/sul-dlss/robot-controller/issues/36.
+1. Upgrade all robots suites and robot-master to new robot-controller.
 
 ## Documentation of Dependencies
 
