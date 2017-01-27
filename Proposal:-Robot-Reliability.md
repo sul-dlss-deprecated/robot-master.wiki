@@ -94,7 +94,7 @@ When processing fails, errors are logged in log files and stored in the workflow
 
 #### Open issues
 
-Not sure how to surface more info about robot HTTP response exceptions that are actually dor-services-app or workflow-service-app issues.  Still less sure if the actual error is when the dor-services gem is executing.
+Not sure how to surface more info about robot HTTP response exceptions that are actually dor-services-app or workflow-service-app issues.  Still less sure if the actual error is when the dor-services gem is executing. Also, do we want to consider **all** exceptions, including those errors sent to the workflow database?
 
 # Long-term
 
