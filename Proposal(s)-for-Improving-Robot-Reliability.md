@@ -1,42 +1,37 @@
-# The Problem(s)
+# The Problem
 
-- robot code that was previously working stops working ... without any changes to the robot code.
-- robots that stop working don't trigger monitoring alerts
-- robot processing problems often manifest as errors requiring SME developers to determine the cause
-- robots are not restarted when VMs are rebooted
+The "robots" are a system of workflow tools and pipelines. We have various operational challenges managing the system and this document outlines some potential improvements.
 
-[Proposed Improvements](#proposed-improvements)
+- Robots that were previously working, stop working ... seemingly without any changes to the robots themselves.
+- Robots that stop working, do so silently and don't trigger monitoring alerts
+- When they do stop working, the errors are logged in the workflow database and in log files, which usually requires a developer to intervene
+- Robots are deployed artifacts on VMs and are not restarted automatically in even of a reboot
 
-### What are we currently doing?
+## Suggestion
 
-We currently monitor robots with a controller command that logs an ‘OK’ if the bluepill process is up, and an ‘ERROR’ if the bluepill process for any robot listed in the controller is down.
+To improve robot reliability, we need to expose, monitor and document service APIs, dependencies, and expectations for each of the "moving parts" (we have many).  And we need to do this in a sustainable way.
 
-Nagios then checks for that OK in the log file and alerts if it finds an ERROR. 
+## Monitoring
 
-Note that "does bluepill think the robot process is accepting jobs?" is a difference question from "is the robot process working?"  
+We monitor whether the resque listeners are running for all of the robots in the suite. Specifically, we monitor robots with a controller command that logs an ‘OK’ if the resque processes are up, and an ‘ERROR’ if the resque process for any robot listed in the controller is down. Nagios then checks for that OK in the log file and alerts if it finds an ERROR. Note that this monitors that the resque processes are running, but does not indicate whether the robots are actually working.
 
-Many robot failures are missed.
-
-### What is going on?
+## Example
 
 There are a lot of different code-bases and VMs involved.  Each of these may have a problem, or the problem may be one of communication between code-bases or VMs (e.g. the API changed).
 
-For example, here is a sketch, in list form, of how a web archiving Seed object is processed:
+For example, here is a sketch, in list form, of how a web archiving Seed object (there are both seed and crawl items in Web Archiving) is processed -- there's about a **dozen moving parts**:
 
-1. person creates `.tsv` file in correct format with correct metadata 
+1. person creates `.tsv` file in correct format with correct metadata
 2. `was-registrar` rails app is used to upload `.tsv` file and then "register" the Seed.
-3. `was-registrar` calls `dor-services-app` to register the Seed object and get a druid back (web service _API_!)
-4. `dor-services-app`, which uses `dor-services` gem, calls `workflow` (java) app to ...
-5. `robot-master` gets info from `workflow` to add jobs to `redis` queues 
-6. `was-seed-preassemblyWF` from `was_robot_suite` is kicked off.  It has a number of discrete robot steps that depend on various VMs / code-bases.
-7. `common-accessioningWF` is kicked off by last step of `was-seed-preassembly` (?).  It has a number of discrete robot steps that depend on various VMs / code-bases.
-8. `was-disseminationWF` from `was_robot_suite` is kicked off by end of `common-accessioning`.  It has a single robot which determines the was-specific flavor of dissemination that occurs next.
-9. `was-seed-disseminationWF` from `was_robot_suite` is kicked off by `was-dissemination` robot.  It has discrete robot steps that depend on various VMs / code-bases.
+3. `was-registrar` calls `dor-services-app` to register the Seed object and get a druid back (via a web service _API_!)
+4. `dor-services-app`, using the `dor-services` gem, calls the `workflow` (java) web service API to start a workflow (e.g., `wasSeedPreassemblyWF`)
+5. `robot-master` gets info from `workflow` database to add jobs to `resque` queues in the `redis` database
+6. `wasSeedPreassemblyWF` (from `was_robot_suite`) is kicked off by its resque listener process.  It has a number of discrete robot steps that depend on various VMs / code-bases.
+7. `accessioningWF` (from `common-accessioning`) is kicked off by last step of `wasSeedPreassemblyWF`.  It has a number of discrete robot steps that depend on various VMs / code-bases.
+8. `wasDisseminationWF` (from `was_robot_suite`) is kicked off by last step of `accessionWF`.  It has a single robot which determines the was-specific flavor of dissemination that occurs next.
+9. `wasSeedDisseminationWF` (from `was_robot_suite`) is kicked off by `wasDisseminationWF` robot.  It has discrete robot steps that depend on various VMs / code-bases.
 
-
-# Proposed Improvements
-
-In order to improve robot reliability, we need to expose, monitor and document service APIs, dependencies, expectations.  And we need to do this in a sustainable way.
+# Improvements
 
 Our Ideas:
 - [status monitoring](#monitoring-of-all-pieces-affecting-robot-processing)
@@ -92,7 +87,7 @@ We have different data that comes into play:  existing APO objects, existing col
 
 
 ### Documentation of Dependencies
-- How do we write accurate, useful documentation and keep it up to date?  
+- How do we write accurate, useful documentation and keep it up to date?
 - Diagrams are often a great way to indicate dependencies across VMs / code bases
 
 Ideas:
