@@ -11,11 +11,11 @@ The "robots" are a system of workflow tools and pipelines. We have various opera
 
 To improve robot reliability, we need to expose, monitor and document service APIs, dependencies, and expectations for each of the "moving parts" (we have many).  And we need to do this in a sustainable way.
 
-## Monitoring
+## Current Monitoring
 
 We monitor whether the resque listeners are running for all of the robots in the suite. Specifically, we monitor robots with a controller command that logs an ‘OK’ if the resque processes are up, and an ‘ERROR’ if the resque process for any robot listed in the controller is down. Nagios then checks for that OK in the log file and alerts if it finds an ERROR. Note that this monitors that the resque processes are running, but does not indicate whether the robots are actually working.
 
-## Example
+## Example of interactions
 
 There are a lot of different code-bases and VMs involved.  Each of these may have a problem, or the problem may be one of communication between code-bases or VMs (e.g. the API changed).
 
@@ -52,7 +52,7 @@ Bluepill is a gem providing simple process monitoring; the robots use it to help
 
 #### Action needed
 
-1. Convert `robot-controller` from bluepill to some other process monitoring tool, e.g. `eye`
+1. Convert `robot-controller` from bluepill to some other process monitoring tool, e.g. `eye`. See https://github.com/sul-dlss/robot-controller/issues/36.
 
 ## Documentation of Dependencies
 
@@ -62,7 +62,7 @@ Bluepill is a gem providing simple process monitoring; the robots use it to help
 #### Action needed
 
 1. Implement OkComputer (or similar) checks to surface dependencies
-2. Update documentation on robot infrastructure
+2. Update documentation on robot infrastructure. See https://github.com/sul-dlss/robot-master/wiki
 
 # Long-term
 
