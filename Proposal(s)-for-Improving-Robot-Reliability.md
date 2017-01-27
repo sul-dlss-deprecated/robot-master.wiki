@@ -36,8 +36,9 @@ In total for this example, we have at least 9 separate systems/codebases involve
 1. `was-registrar` application
 1. `was_robot_suite` robots
 1. `dor-services-app` application
-1. `dor-services` gem (and `suri` druid minting application)
-1. `workflow` application and Oracle database
+1. `dor-services` gem
+1. `suri` druid minting application
+1. `workflow` application in Oracle database
 1. `robot-master` application
 1. `Resque` queues in `Redis` database
 1. `common-accessioning` robots
