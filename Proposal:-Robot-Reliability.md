@@ -129,6 +129,9 @@ We have different data that comes into play but we have a lack of testing fixtur
 
 #### Action needed
 
+1. Implement a set of fixutre objects that are sufficient to do testing in stage environment.
+1. Provide production-quality (or lack thereof) data for testing environment.
+
 #### Open issues
 
 * data validation
@@ -149,11 +152,20 @@ We have different data that comes into play but we have a lack of testing fixtur
 
 Each service along the way should have a "documented" API.  We know that this type of documentation, separate from actual code, goes out of date quickly.  So we need to document with automated tests that break when the API changes.  We also need a way to code/document so the API can be exposed automagically and consumers can know all the requirements.
 
+#### Action needed
+
+1. Identify all the APIs we want to document
+1. Identify documentation tooling
+
 ## Poor test coverage
 
 None of our robot suites have adequate test coverage.
 
 ## Better info avail to end-users
+
+Assessing the state of robot processing is an exercise in varied queries in Argo and command-line and log-trolling steps. We need to provide better reporting mechanisms to assess the state of the workflow system.
+
+For example:
 
 - are there a lot of recent failures for a WF step?
 - when was the last time the WF step executed without error?
