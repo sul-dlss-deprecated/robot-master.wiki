@@ -43,7 +43,7 @@ In total for this example, we have at least 9 separate systems/codebases involve
 1. `Resque` queues in `Redis` database
 1. `common-accessioning` robots
 
-# Improvements
+# Proposed Improvements
 
 Short-term:
 - [Bluepill is no longer maintained](#bluepill-is-no-longer-maintained)
