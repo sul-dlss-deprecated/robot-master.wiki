@@ -38,6 +38,25 @@ redis-cli del resque:production:robot-master:running
 ROBOT_ENVIRONMENT=production bundle exec controller start
 ```
 
+### Deregister Stale Workers
+
+For example, on the -test systems, the following deregistered a stale SDR-PC worker.
+
+```
+ssh sul-lyberservices-test
+cd robot-master/current
+ROBOT_ENVIRONMENT=test bundle exec rake console
+```
+
+Then in the ruby console, try to locate the worker and deregister it, e.g.
+```ruby
+sdr_test_workers = Resque.workers.select {|w| w.id.include? 'sdr-services-test.stanford.edu' }
+w = sdr_test_workers.find {|w| w.id.include? 'sdr-services-test.stanford.edu:2256' }
+w.unregister_worker
+w.unregister_signal_handlers
+```
+
+
 ### Sweeping failed jobs
 
 Jobs that have been enqueued for a long time are presumed to have died. The `bin/robot-sweeper` task runs from cron to periodically re-enqueue jobs that have been sitting in the "enqueued" state for too long (i.e., many hours).
