@@ -15,11 +15,11 @@ You cannot restart all robots in an environment with a single command; you must 
 Note that we have *several* robot suite repos, including:
 
 * [assembly](https://github.com/sul-dlss/assembly) (for `assemblyWF`)
-* [common-accessioning](https://github.com/sul-dlss/common-accessioning) (for `accessionWF`)
+* [common-accessioning](https://github.com/sul-dlss/common-accessioning) (for `accessionWF`, `disseminationWF`)
 * [gis-robot-suite](https://github.com/sul-dlss/gis-robot-suite) (for `gisAssemblyWF`, `gisDeliveryWF`, and `gisDiscoveryWF`)
 * [item-release](https://github.com/sul-dlss/item-release) (for `releaseWF`)
-* [sdr-preservation-core](https://github.com/sul-dlss/sdr-preservation-core) (for `sdrIngestWF`)
-* [was_robot_suite](https://github.com/sul-dlss/was_robot_suite) (for `wasxxxWF`)
+* [preservation_robots](https://github.com/sul-dlss/preservation_robots) (for `sdr:preservationIngestWF`)
+* [was_robot_suite](https://github.com/sul-dlss/was_robot_suite) (for `wasXxxWF`)
 
 ### Script to restart *all* robots
 
@@ -36,7 +36,7 @@ for ROBOT_SUITE in \
   common-accessioning \
   gis-robot-suite \
   item-release \
-  sdr-preservation-core \
+  preservation_robots \
   was_robot_suite \
   ; do
     test -d $ROBOT_SUITE || git clone https://github.com/sul-dlss/${ROBOT_SUITE}.git
