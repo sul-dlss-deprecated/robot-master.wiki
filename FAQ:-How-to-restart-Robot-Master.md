@@ -7,6 +7,8 @@ bundle install
 bundle exec cap prod deploy:restart
 ```
 
+(Note that for the Capistrano command to succeed, your sunetid needs to be represented in the app user's `k5login` file. If it isn't, the manual method below should work for you instead.)
+
 Then, check the Dashboard UI's RobotMaster tab, the last section, to see if the robot masters registered correctly. You should see an entry (row) for each workflow that RobotMaster is monitoring.
 
 ### Manually
