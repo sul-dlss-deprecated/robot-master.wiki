@@ -29,22 +29,21 @@ Use this script to restart *all* robots in the given `DEPLOY_ENVIRONMENT` (e.g.,
 #!/bin/bash -x
 
 BRANCH=master
-DEPLOY_ENVIRONMENT=production
+DEPLOY_ENV=stage # or prod
+ROBOT_SUITE="assembly common-accessioning gis-robot-suite item-release preservation_robots was_robot_suite etd-robots goobi-robot"
+RUBY_VERSION=2.3.7
 
-for ROBOT_SUITE in \
-  assembly \
-  common-accessioning \
-  gis-robot-suite \
-  item-release \
-  preservation_robots \
-  was_robot_suite \
-  ; do
-    test -d $ROBOT_SUITE || git clone https://github.com/sul-dlss/${ROBOT_SUITE}.git
-    cd $ROBOT_SUITE
+for robot in $ROBOT_SUITE; do
+    test -d $robot || git clone https://github.com/sul-dlss/${robot}.git
+    cd $robot
     git checkout $BRANCH
     git pull origin $BRANCH
+    echo $RUBY_VERSION > .ruby-version
+    echo $robot > .ruby-gemset
+    cd .
+    gem install bundler
     bundle install
-    bundle exec cap $DEPLOY_ENVIRONMENT deploy:restart
+    bundle exec cap $DEPLOY_ENV deploy
     cd ..
 done
 ```
