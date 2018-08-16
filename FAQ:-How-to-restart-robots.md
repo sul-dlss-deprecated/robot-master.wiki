@@ -25,7 +25,7 @@ Note that we have *several* robot suite repos, including:
 
 ### Script to restart *all* robots
 
-Use this script to restart *all* robots in the given `DEPLOY_ENVIRONMENT` (e.g., `development`, `staging`, or `production`)
+Use this script to restart *all* robots in the given `DEPLOY_ENV` (e.g., `stage`, or `prod`)
 
 ```sh
 #!/bin/bash -x
