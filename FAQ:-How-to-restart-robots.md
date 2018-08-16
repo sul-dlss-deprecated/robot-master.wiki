@@ -16,7 +16,9 @@ Note that we have *several* robot suite repos, including:
 
 * [assembly](https://github.com/sul-dlss/assembly) (for `assemblyWF`)
 * [common-accessioning](https://github.com/sul-dlss/common-accessioning) (for `accessionWF`, `disseminationWF`)
+* [etd-robots](https://github.com/sul-dlss/etd-robots) (for `etdSubmitWF`)
 * [gis-robot-suite](https://github.com/sul-dlss/gis-robot-suite) (for `gisAssemblyWF`, `gisDeliveryWF`, and `gisDiscoveryWF`)
+* [goobi-roobt](https://github.com/sul-dlss/goobi-robot) (for `goobiWF`)
 * [item-release](https://github.com/sul-dlss/item-release) (for `releaseWF`)
 * [preservation_robots](https://github.com/sul-dlss/preservation_robots) (for `sdr:preservationIngestWF`)
 * [was_robot_suite](https://github.com/sul-dlss/was_robot_suite) (for `wasXxxWF`)
