@@ -125,3 +125,7 @@ We documented our findings on the [`robot-master` wiki](https://github.com/sul-d
 ## Re-deploy `robot-master` to point at new Redis location
 
 This was documented on the [`robot-master` wiki](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-restart-Robot-Master).
+
+## 🍾 Success 🍾
+
+We scheduled the production migration for September 25th. It began shortly after 8am and was completed around 9:45am. Ben Albritton then ran some end-to-end tests and determined that the migration was a success. An all-clear message was sent out to affected teams shortly thereafter. 
