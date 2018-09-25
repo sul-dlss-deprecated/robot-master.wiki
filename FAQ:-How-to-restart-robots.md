@@ -25,14 +25,21 @@ Note that we have *several* robot suite repos, including:
 
 ### Changing configuration for Robots
 
-Note that at the time (Sept. 2018), only four of the robots use `shared_configs`: `common-accessioning`, `gis-robot-suite`, `preservation_robots`, and `was_robot_suite`. To change the configuration of the other robots, you'll need to connect to a number of different boxes and touch files, including `sul-lyberservices-prod` and `sul-robots[1-5]-prod`. For each of these robots on each of these boxes where the robot's directory exists, look in the `shared/config/` for the robot's configuration (*e.g.*, Redis URL, workflow URL).
+Note that at the time (Sept. 2018), only four of the robots use `shared_configs`: 
+
+1. `common-accessioning`
+1. `gis-robot-suite`
+1. `preservation_robots`
+1. `was_robot_suite`
+
+To change the configuration of the **other** robots, you'll need to connect to a number of different boxes and touch files, including `sul-lyberservices-prod` and `sul-robots[1-5]-prod`. For each of these robots on each of these boxes where the robot's directory exists, look in the `shared/config/` for the robot's configuration (*e.g.*, Redis URL, workflow URL).
 
 ### Script to restart *all* robots
 
 Use this script to restart *all* robots in the given `DEPLOY_ENV` (e.g., `stage`, or `prod`)
 
 ```sh
-#!/bin/bash -x
+#!/bin/bash
 
 BRANCH=master
 DEPLOY_ENV=stage # or prod
