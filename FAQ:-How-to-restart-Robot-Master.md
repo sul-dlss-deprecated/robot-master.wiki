@@ -29,6 +29,10 @@ cd robot-master/current
 ROBOT_ENVIRONMENT=production bundle exec controller start
 ```
 
+### Changing configuration
+
+Note that as of Sept. 2018, robot-master is not in shared_configs. To change its configuration, connect to sul-lyberservices-prod and look in the `robot-master/shared/config/` directory. Note that Redis connection information is in both `shared/config.ru` and `shared/config/environments/production.rb`
+
 ### Debugging
 
 Use `ps auxgw | grep robot-master` to verify that they are actually running. If they are not a `deploy:restart` should fix it. If it does not, then check that `bluepilld: robot-master` is running and if not, you may need to `rm -rf run/bluepill`.
