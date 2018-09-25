@@ -31,7 +31,7 @@ ROBOT_ENVIRONMENT=production bundle exec controller start
 
 ### Changing configuration
 
-Note that as of Sept. 2018, `robot-master` is not in `shared_configs`. To change its configuration, connect to sul-lyberservices-prod and look in the `robot-master/shared/config/` directory. Note that Redis connection information is in both `robot-master/shared/config.ru` and `robot-master/shared/config/environments/production.rb`
+Note that as of Sept. 2018, `robot-master` is not in `shared_configs`. To change its configuration, connect to sul-lyberservices-prod and look in the `robot-master/shared/config/` directory. (For instance, Redis connection information is in both `robot-master/shared/config.ru` and `robot-master/shared/config/environments/production.rb`.)
 
 ### Debugging
 
