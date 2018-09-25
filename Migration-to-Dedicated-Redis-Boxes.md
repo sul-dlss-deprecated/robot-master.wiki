@@ -10,6 +10,16 @@ The first phase (the only phase completed as of Sept. 2018) would include pointi
 
 Future work was also identified, including moving `robot-master` off `sul-lyberservices-{ENV}` to new boxes. (Note that the robot suites were already on their own boxes when this document was created.) This will require new Puppet work and will also require ensuring `robot-master` can still access the workflow table (in Oracle) via the workflow-services HTTP endpoint (the Java codebase).
 
+## Define strategy for migration
+
+We decided that the best strategy for the migration would be migrate the robot suites (Redis/resque consumers) **first**, and `robot-master` (Redis/resque producer) **last**. This allows `robot-master` to continue working off jobs while the robot suites begin populating the new Redis instances with new jobs. `robot-master` is cut over once it has 0 jobs in progress or queued up.
+
+This would be done first in `dev` (though most of the `dev` infrastructure has already been retired), and then in `stage` as a test run. `prod` would be done last, after having been communicated to affected teams and scheduled in advance so as not to disrupt work.
+
+## Define strategy for communication
+
+We presented the migration strategy and plan to Ben Albritton who gave us the go-ahead and communicated out to other teams and folks who would be affected. We kept Ben in the loop as we worked through the strategy, and ultimately scheduled a half-day of downtime a couple of weeks out -- Ben took the lead on reflecting this out, and would do the same for the all-clear message.
+
 ## Create new VMs for Redis in Puppet
 
 1. https://github.com/sul-dlss/puppet/blob/production/hieradata/node/sul-robots-redis-dev.stanford.edu.eyaml
@@ -78,16 +88,6 @@ We concluded that monitoring of the new boxes was sufficient and in line with ot
 ## Ensure network access
 
 Before beginning to make configuration changes to the robot suites and `robot-master`, we confirmed that the VMs running this software (in all environments) could connect to its corresponding `sul-robots-redis-{ENV}` box. For instance, to test this, connect to `sul-robots1-prod` and run `redis-cli -h sul-robots-redis-prod client list`.
-
-## Define strategy for migration
-
-We decided that the best strategy for the migration would be migrate the robot suites (Redis/resque consumers) **first**, and `robot-master` (Redis/resque producer) **last**. This allows `robot-master` to continue working off jobs while the robot suites begin populating the new Redis instances with new jobs. `robot-master` is cut over once it has 0 jobs in progress or queued up.
-
-This would be done first in `dev` (though most of the `dev` infrastructure has already been retired), and then in `stage` as a test run. `prod` would be done last, after having been communicated to affected teams and scheduled in advance so as not to disrupt work.
-
-## Define strategy for communication
-
-We presented the migration strategy and plan to Ben Albritton who gave us the go-ahead and communicated out to other teams and folks who would be affected. We kept Ben in the loop as we worked through the strategy, and ultimately scheduled a half-day of downtime a couple of weeks out -- Ben took the lead on reflecting this out, and would do the same for the all-clear message.
 
 ## Migrate robot suites
 
