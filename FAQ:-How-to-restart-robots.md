@@ -1,15 +1,15 @@
-To restart the robots, run Capistrano on the robot-suite and environment that you want to restart. For example, for _common-accessioning_ robots in _production_ (other environments are `staging`, and `development`):
+To restart the robots, run Capistrano on the robot-suite and environment that you want to restart. For example, for `common-accessioning` robots in `production` (other environments are `staging`, and `development`):
 
 ```
 git clone https://github.com/sul-dlss/common-accessioning.git
 cd common-accessioning
 bundle install
-bundle exec cap production deploy:restart
+bundle exec cap production deploy
 ```
 
 Then, check the Dashboard UI, on the RobotMaster tab, section 3 should list all of the robots that are currently running -- using the search box to filter by the workflow.
 
-### Robot suite repos on github
+### Robot suite repos on GitHub
 
 You cannot restart all robots in an environment with a single command; you must restart the robots *per robot suite*.
 Note that we have *several* robot suite repos, including:
