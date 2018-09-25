@@ -4,12 +4,12 @@ To restart all the robot master processes in production, use Capistrano like so:
 git clone https://github.com/sul-dlss/robot-master.git
 cd robot-master
 bundle install
-bundle exec cap prod deploy:restart
+bundle exec cap prod deploy
 ```
 
 (Note that for the Capistrano command to succeed, your sunetid needs to be represented in the app user's `k5login` file. If it isn't, the manual method below should work for you instead.)
 
-Then, check the Dashboard UI's RobotMaster tab, the last section, to see if the robot masters registered correctly. You should see an entry (row) for each workflow that RobotMaster is monitoring.
+Then, check the Dashboard UI's RobotMaster tab, to see if the robot masters registered correctly. You should see an entry (row) for each workflow that RobotMaster is monitoring.
 
 ### Manually
 
