@@ -23,6 +23,10 @@ Note that we have *several* robot suite repos, including:
 * [preservation_robots](https://github.com/sul-dlss/preservation_robots) (for `sdr:preservationIngestWF`)
 * [was_robot_suite](https://github.com/sul-dlss/was_robot_suite) (for `wasXxxWF`)
 
+### Changing configuration for Robots
+
+Note that at the time (Sept. 2018), only four of the robots use `shared_configs`: `common-accessioning`, `gis-robot-suite`, `preservation_robots`, and `was_robot_suite`. To change the configuration of the other robots, you'll need to connect to a number of different boxes and touch files, including `sul-lyberservices-prod` and `sul-robots[1-5]-prod`. For each of these robots on each of these boxes where the robot's directory exists, look in the `shared/config/` for the robot's configuration (*e.g.*, Redis URL, workflow URL).
+
 ### Script to restart *all* robots
 
 Use this script to restart *all* robots in the given `DEPLOY_ENV` (e.g., `stage`, or `prod`)
