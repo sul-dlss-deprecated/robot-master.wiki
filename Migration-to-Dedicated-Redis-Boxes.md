@@ -89,6 +89,39 @@ This would be done first in `dev` (though most of the `dev` infrastructure has a
 
 We presented the migration strategy and plan to Ben Albritton who gave us the go-ahead and communicated out to other teams and folks who would be affected. We kept Ben in the loop as we worked through the strategy, and ultimately scheduled a half-day of downtime a couple of weeks out -- Ben took the lead on reflecting this out, and would do the same for the all-clear message.
 
-## Change configuration for robot suites
+## Migrate robot suites
 
-...
+### Determine and document where robot suite configs live
+
+We asked the `shared_configs` repo which branches point at the `sul-lyberservices-{ENV}` Redis instances via (for `prod`): 
+
+```bash
+$ for commit in $(git grep sul-lyberservices-prod.stanford.edu:6379 $(git rev-list --all) | cut -d: -f1 | sort | uniq); do > git branch -r --contains $commit
+> done | sort | uniq
+```
+
+It reported the following robot suites used `shared_configs` to specify Redis connection information (for `prod`):
+
+```
+origin/kurma-robots1-prod
+origin/preservation_robots_prod
+origin/sdr-preservation-core_prod
+origin/sul-robots-prod
+origin/was-robots1-prod
+```
+
+We documented our findings on the [`robot-master` wiki](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-restart-robots#changing-configuration-for-robots), and made the [necessary changes in `shared_configs`](https://github.com/sul-dlss/shared_configs/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Aclosed+%22dedicated+redis%22). These PRs were done on the day the migration for a given env (`stage`/`prod`) was done. For robot suites not in `shared_configs`, we changed the Redis connection information on each robot suite box (in e.g., `~/{ROBOT_SUITE}/shared/config/environments/production.rb`). (Again, see the [robots FAQ](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-restart-robots#changing-configuration-for-robots) for more detail on this.)
+
+### Re-deploy robot suites to point them at new Redis location
+
+This was documented on the [`robot-master` wiki](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-restart-robots#script-to-restart-all-robots).
+
+## Migrate `robot-master`
+
+### Determine and document where `robot-master` config lives
+
+We documented our findings on the [`robot-master` wiki](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-restart-Robot-Master#changing-configuration). Note: `robot-master` does not use `shared_configs`. Configs for `robot-master` live in `~/robot-master/shared/config/` on `sul-lyberservices-{ENV}`.
+
+## Re-deploy `robot-master` to point at new Redis location
+
+This was documented on the [`robot-master` wiki](https://github.com/sul-dlss/robot-master/wiki/FAQ:-How-to-restart-Robot-Master).
