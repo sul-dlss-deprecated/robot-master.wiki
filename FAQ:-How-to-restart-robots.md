@@ -74,7 +74,7 @@ bundle stderr: /home/lyberadmin/assembly/shared/bundle/ruby/2.2.0/gems/bluepill-
 you can use the following workaround:
 
 ```sh
-ssh my-robot-machine-with-error
+ssh my-robot-machine-with-error # as app user, or then su - app_user
 cd common-accessioning/current   # (or robot suite of your choice)
 ROBOT_ENVIRONMENT=production bundle exec controller stop # ignore errors
 ROBOT_ENVIRONMENT=production bundle exec controller quit # ignore errors
