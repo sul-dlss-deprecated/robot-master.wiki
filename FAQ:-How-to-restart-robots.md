@@ -44,7 +44,7 @@ Use this script to restart *all* robots in the given `DEPLOY_ENV` (e.g., `stage`
 BRANCH=master
 DEPLOY_ENV=stage # or prod
 ROBOT_SUITE="assembly common-accessioning gis-robot-suite item-release preservation_robots was_robot_suite etd-robots goobi-robot"
-RUBY_VERSION=2.3.7
+RUBY_VERSION=2.5.3
 
 for robot in $ROBOT_SUITE; do
     test -d $robot || git clone https://github.com/sul-dlss/${robot}.git
