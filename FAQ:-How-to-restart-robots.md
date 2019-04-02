@@ -4,7 +4,7 @@ To restart the robots, run Capistrano on the robot-suite and environment that yo
 git clone https://github.com/sul-dlss/common-accessioning.git
 cd common-accessioning
 bundle install
-bundle exec cap production deploy
+bundle exec cap prod deploy
 ```
 
 Then, check the Dashboard UI, on the RobotMaster tab, section 3 should list all of the robots that are currently running -- using the search box to filter by the workflow.
