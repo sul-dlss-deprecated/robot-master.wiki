@@ -60,37 +60,3 @@ for robot in $ROBOT_SUITE; do
     cd ..
 done
 ```
-If `sdr-preservation-core` doesn't restart this way, Try [this way to restart](https://github.com/sul-dlss/sdr-preservation-core#safest-way-to-restart) on `sdr-services` (and you can ignore bluepill errors unless they occur when you boot the controller).
-
-### `deploy:restart` errors
-
-If you encounter errors like this during the `deploy:restart`:
-
-```
-bundle stderr: /home/lyberadmin/assembly/shared/bundle/ruby/2.2.0/gems/bluepill-0.1.1/lib/bluepill/system.rb:23:in `kill':
- no implicit conversion of false into Integer (TypeError)
-```
-
-you can use the following workaround:
-
-```sh
-ssh my-robot-machine-with-error # as app user, or then su - app_user
-cd common-accessioning/current   # (or robot suite of your choice)
-ROBOT_ENVIRONMENT=production bundle exec controller stop # ignore errors
-ROBOT_ENVIRONMENT=production bundle exec controller quit # ignore errors
-ps auxgw | grep bluepilld # kill any of these processes if they're still around
-rm -rf run/bluepill
-ROBOT_ENVIRONMENT=production bundle exec controller boot
-```
-
-then try the `deploy:restart` again.
-
-If you see errors like this:
-
-```
-Error: There are no running bluepill daemons.
-To start a bluepill daemon, use: bluepill load <config file>
-```
-
-you can ignore them as long as they don't happen during the `controller boot` command.
-
