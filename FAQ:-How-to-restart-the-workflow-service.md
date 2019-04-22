@@ -1,13 +1,6 @@
-You need to restart tomcat (the Java application environment):
+As of April 2019, we have replaced the Java-based workflow service with a [Rails-based workflow service](https://github.com/sul-dlss/workflow-server-rails). To restart the new workflow service, use Capistrano like we do on our other Ruby projects:
 
-```
-ssh sul-lyberservices-ENV
-sudo service tomcat6 restart
-```
-
-Then, review the log output, use:
-
-```
-cd apps/workflow/home/logs
-less wfservice.log
+```shell
+$ cap stage deploy
+$ cap prod deploy
 ```
