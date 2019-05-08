@@ -1,3 +1,5 @@
+**_Deprecated_**
+
 There is a Dashboard UI for each environment:
 
 * [production](https://sul-lyberservices-prod.stanford.edu/robots/robotmaster)
