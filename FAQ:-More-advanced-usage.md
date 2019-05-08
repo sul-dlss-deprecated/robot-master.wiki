@@ -1,4 +1,7 @@
-### Manually restarting robots on a single machine
+**_Deprecated_**
+
+### 
+Manually restarting robots on a single machine
 
 If you need to restart robots on a single machine only, you can do that in the deployed folder using the following commands (which use _common-accessioning_ in _production_ as an example):
 
