@@ -1,3 +1,5 @@
+**_Deprecated_**
+
 Welcome to the SUL-DLSS Robots wiki!
 
 The "robots" are a system of workflow tools and pipelines. There are 3 basic components:
