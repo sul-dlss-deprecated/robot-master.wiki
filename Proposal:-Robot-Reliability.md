@@ -1,3 +1,5 @@
+**_Deprecated_**
+
 # The Problem
 
 The "robots" are a system of workflow tools and pipelines. We have various operational challenges managing the system and this document outlines some potential improvements.
