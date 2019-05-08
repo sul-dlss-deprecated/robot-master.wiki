@@ -1,3 +1,5 @@
+**_Deprecated_**
+
 # Introduction
 
 In September 2018, all robot suites and `robot-master` (in all environments) were re-configured and re-deployed in order to use dedicated Redis boxes (`sul-robots-redis-{ENV}` instead of `sul-lyberservices-{ENV}`). This was done to reduce the load and the number of dependencies on the lyberservices boxes and to hand-off knowledge about working with robots from the Access team (cbeer in particular) to the Infrastructure team. Kudos to Chris Beer and Christina Harlow for making this happen!
