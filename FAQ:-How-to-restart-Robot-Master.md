@@ -1,3 +1,5 @@
+**_Deprecated_**
+
 To restart all the robot master processes in production, use Capistrano like so:
 
 ```
