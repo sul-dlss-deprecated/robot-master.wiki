@@ -1,4 +1,8 @@
-**_Deprecated_**
+# NOTE
+
+This repository and its documentation has been deprecated.
+
+## Archived Content
 
 To restart all the robot master processes in production, use Capistrano like so:
 
