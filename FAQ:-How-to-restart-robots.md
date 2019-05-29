@@ -1,4 +1,10 @@
-**_Deprecated_: See instead https://github.com/sul-dlss/common-accessioning/blob/master/README.md**
+# NOTE
+
+This repository and its documentation has been deprecated.
+
+See instead https://github.com/sul-dlss/common-accessioning/blob/master/README.md and https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul-robots/operations-concerns.md 
+
+## Archived Content
 
 To restart the robots, run Capistrano on the robot-suite and environment that you want to restart. For example, for `common-accessioning` robots in `production` (other environments are `staging`, and `development`):
 
