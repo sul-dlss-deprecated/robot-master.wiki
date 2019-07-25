@@ -1,6 +1,6 @@
 # NOTE
 
-This repository and its documentation has been deprecated.
+DEPRECATED: This repository and its documentation has been deprecated.
 
 See instead https://github.com/sul-dlss/common-accessioning/blob/master/README.md and https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul-robots/operations-concerns.md 
 
