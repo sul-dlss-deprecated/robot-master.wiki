@@ -1,6 +1,6 @@
 # NOTE
 
-This repository and its documentation has been deprecated.
+DEPRECATED:  This repository and its documentation has been deprecated.
 
 ## Archived Content
 
